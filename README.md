@@ -8,6 +8,8 @@ It pairs clips from [square_impact](https://github.com/moexx399/square_impact)
 with shot events from the [Pureplay Accessory API](https://github.com/PureplayGolf/Pureplay-Accessory).
 The demo simulates both sources. Live use targets the Windows PC hosting the round.
 
+![Omni Vision demo paused at impact with ball, club and flight metrics and a four-shot log](docs/media/demo.png)
+
 ## Download the Windows beta
 
 1. Download the Windows x64 ZIP from [GitHub Releases](https://github.com/andrewlewis426/omni-vision/releases).
@@ -64,6 +66,11 @@ These commands work without activating the virtual environment. For the remainin
 examples, use the same virtual environment executable in place of `python`.
 
 ### 3. Check the first shot
+
+This simulated 3-wood shot plays at 1/50× speed and pauses at impact.
+The replay shows 36 milliseconds on either side of contact.
+
+![Slow-motion demo replay of a 3-wood striking the ball, with the impact frame highlighted](docs/media/impact.gif)
 
 Open [127.0.0.1:8780](http://127.0.0.1:8780/) if the browser doesn't open.
 Within about 15 seconds you should see ball metrics, a slow-motion clip and the
