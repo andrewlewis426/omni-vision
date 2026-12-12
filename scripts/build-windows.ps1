@@ -28,7 +28,8 @@ $zip = "OmniVision-$version-windows-x64.zip"
 tar -a -cf "dist/$zip" -C dist OmniVision
 if ($LASTEXITCODE) { throw "Archiving failed" }
 $hash = (Get-FileHash -Algorithm SHA256 "dist/$zip").Hash.ToLower()
-"$hash  $zip" | Set-Content "dist/$zip.sha256" -Encoding ascii
+# Keep the checksum readable by both macOS shasum and GNU sha256sum.
+"$hash  $zip`n" | Set-Content "dist/$zip.sha256" -Encoding ascii -NoNewline
 Expand-Archive "dist/$zip" -DestinationPath build/smoke -Force
 python tools/smoke_windows.py build/smoke/OmniVision/OmniVision.exe
 if ($LASTEXITCODE) { throw "Packaged demo failed" }
