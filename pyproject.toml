@@ -1,0 +1,17 @@
+[project]
+name = "omni-vision"
+version = "0.1.0b1"
+license = "MIT"
+description = "Live Square Omni impact replay next to every shot metric, joined from square_impact and the Pureplay Accessory API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["aiohttp>=3.9,<4", "numpy>=1.24", "pywebview>=5"]
+
+[project.scripts]
+omni-vision = "omni_vision.__main__:main"
+
+[tool.setuptools]
+packages = ["omni_vision", "omni_vision.he"]
+
+[tool.setuptools.package-data]
+omni_vision = ["static/*"]

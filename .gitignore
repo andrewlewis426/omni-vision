@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+omni_vision.local.json
+.DS_Store
+
+# Machine-specific settings and credentials
+omni_vision.json
+.env
+.env.*
+!.env.example
+pureplay_token.json
+
+# Private output, including runs with a custom data directory
+*.db
+*.db-*
+*.sqlite*
+*.csv
+*.jsonl
+*.log
+clips/
+he_probe/
+mock_square_impact/
+video_scale.json
+
+# Python distributions
+build/
+dist/
+*.egg-info/
+club_usual.json

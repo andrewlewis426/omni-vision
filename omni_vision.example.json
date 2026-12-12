@@ -1,0 +1,16 @@
+{
+  "units": "imperial",
+  "max_clip_storage_gb": 20,
+  "pureplay": {
+    "host": "127.0.0.1",
+    "port": 9770
+  },
+  "square_impact": {
+    "url": "http://127.0.0.1:8765",
+    "launch_cmd": ["C:/tools/square_impact/square_impact.exe", "obs", "--pureplay"],
+    "shots_dir": null
+  },
+  "join": {
+    "expected_lag_s": 3.5
+  }
+}

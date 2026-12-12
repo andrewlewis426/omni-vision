@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omni-vision</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">omni<span>·</span>vision</div>
+  <div class="links" id="links">
+    <span class="pill" id="pill-pureplay" title=""><i></i>Pureplay</span>
+    <span class="pill" id="pill-square_impact" title=""><i></i>Impact camera</span>
+    <span class="pill" id="pill-lm" title=""><i></i>Omni</span>
+  </div>
+  <div class="tools">
+    <div class="seg" id="units" role="group" aria-label="Units">
+      <button data-u="imperial">yd · mph</button><button data-u="metric">m · m/s</button>
+    </div>
+    <a class="btn" id="export" href="/export.csv" download>Export CSV</a>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="replay">
+    <div class="shot-head">
+      <div class="club" id="h-club">Waiting for a shot</div>
+      <div class="ctx" id="h-ctx">Hit a ball. The replay arrives 3 to 4 seconds after impact.</div>
+      <button class="btn ghost hidden" id="to-live">Newest shot ▸</button>
+    </div>
+    <div class="screen">
+      <canvas id="cv" width="640" height="192"></canvas>
+      <div class="noclip" id="noclip">No impact clip for this shot</div>
+      <div class="frame-tag" id="frame-tag"></div>
+    </div>
+    <div class="transport">
+      <button class="btn icon" id="b-prev" title="Previous frame (←)">◀</button>
+      <button class="btn icon" id="b-play" title="Play / pause (Space)">❚❚</button>
+      <button class="btn icon" id="b-next" title="Next frame (→)">▶</button>
+      <button class="btn" id="b-impact" title="Jump to impact (I)">Impact</button>
+      <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Frame">
+      <label class="mini">Speed
+        <select id="fps"><option value="10" selected>1/50×</option><option value="20">1/25×</option>
+          <option value="30">1/17×</option><option value="60">1/8×</option></select></label>
+      <label class="mini">Bright
+        <input type="range" id="gain" min="0.6" max="3" step="0.1" value="1.4"></label>
+    </div>
+    <div class="under">
+      <div class="face">
+        <div class="cap">Impact on the face</div>
+        <svg viewBox="-60 -40 120 80" id="face" aria-label="Impact location on the club face">
+          <rect x="-52" y="-30" width="104" height="60" rx="16" class="face-body"/>
+          <line x1="-52" y1="0" x2="52" y2="0" class="grid"/><line x1="0" y1="-30" x2="0" y2="30" class="grid"/>
+          <circle r="2" class="sweet"/>
+          <circle r="5.5" id="dot" class="dot hidden"/>
+          <text x="-48" y="37" class="lbl">heel</text><text x="48" y="37" class="lbl" text-anchor="end">toe</text>
+        </svg>
+        <div class="face-read" id="face-read">–</div>
+      </div>
+      <div class="meta" id="meta"></div>
+    </div>
+  </section>
+
+  <section class="numbers" id="numbers"></section>
+</main>
+
+<section class="log">
+  <div class="log-head">
+    <h2>Shot log</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="table-wrap">
+    <table id="log">
+      <thead><tr>
+        <th>Time</th><th>Club</th><th class="n">Ball</th><th class="n">Club</th><th class="n">Smash</th>
+        <th class="n">Launch</th><th class="n">Spin</th><th class="n">Carry</th><th class="n">Total</th>
+        <th class="n">Offline</th><th>Clip</th><th></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
